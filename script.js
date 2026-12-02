@@ -116,39 +116,54 @@ if ("IntersectionObserver" in window) {
 }
 
 
-// 6. MESSAGE ME CONTACT FORM
+
+/* ===== MESSAGE ME FORM ===== */
 
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-  contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    const name = document.getElementById("visitorName").value.trim();
-    const email = document.getElementById("visitorEmail").value.trim();
-    const message = document.getElementById("visitorMessage").value.trim();
+    contactForm.addEventListener("submit", async function(event) {
 
-    if (!name || !email || !message) {
-      alert("Please fill in all the fields.");
-      return;
-    }
+        event.preventDefault();
 
-    const subject = encodeURIComponent(
-      "Portfolio Message from " + name
-    );
+        const status = document.getElementById("formStatus");
+        const button = contactForm.querySelector("button");
 
-    const body = encodeURIComponent(
-      "Name: " + name +
-      "\nEmail: " + email +
-      "\n\nMessage:\n" + message
-    );
+        status.textContent = "Sending your message...";
+        button.disabled = true;
 
-    const gmailURL =
-      "https://mail.google.com/mail/?view=cm&fs=1" +
-      "&to=srisnehithamudugu@gmail.com" +
-      "&su=" + subject +
-      "&body=" + body;
+        try {
 
-    window.open(gmailURL, "_blank");
-  });
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+
+                status.textContent = "Message sent successfully! Thank you.";
+                contactForm.reset();
+
+            } else {
+
+                status.textContent = "Unable to send your message. Please try again.";
+
+            }
+
+        } catch (error) {
+
+            status.textContent = "Network error. Please try again.";
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
+
 }

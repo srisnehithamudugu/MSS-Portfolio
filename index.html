@@ -596,31 +596,43 @@
 
             <h3>Message Me ✉</h3>
 
-            <form id="contactForm">
+            
+<form id="contactForm"
+      action="https://formspree.io/f/xoedglyb"
+      method="POST">
 
-                <input
-                    type="text"
-                    id="visitorName"
-                    placeholder="Your Name"
-                    required>
+    <input
+        type="text"
+        id="visitorName"
+        name="name"
+        placeholder="Your Name"
+        required
+    >
 
-                <input
-                    type="email"
-                    id="visitorEmail"
-                    placeholder="Your Email Address"
-                    required>
+    <input
+        type="email"
+        id="visitorEmail"
+        name="email"
+        placeholder="Your Email Address"
+        required
+    >
 
-                <textarea
-                    id="visitorMessage"
-                    placeholder="Write your message here..."
-                    rows="5"
-                    required></textarea>
+    <textarea
+        id="visitorMessage"
+        name="message"
+        placeholder="Write your message here..."
+        rows="5"
+        required
+    ></textarea>
 
-                <button type="submit" class="btn primary">
-                    Send Message ↗
-                </button>
+    <button type="submit" class="btn primary">
+        Send Message ↗
+    </button>
 
-            </form>
+    <p id="formStatus"></p>
+
+</form>
+
 
         </div>
 
